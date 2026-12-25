@@ -328,8 +328,8 @@ EVENT *event_epoll_create(int size)
 		hook_init();
 	}
 
-	// Limit the max events buff maybe a good idea to impromve performance
-	// for handling large fds. Because epoll uses robin round to handle
+	// Limiting the max events buff may be a good idea to improve performance
+	// for handling large fds. Because epoll uses round robin to handle
 	// all the ready fds, so we needn't worry about the starvation of the
 	// left ready fds.
 	if (size <= 0 || size > 100) {

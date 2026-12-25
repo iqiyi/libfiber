@@ -183,7 +183,7 @@ static int thread_cond_timedwait(ACL_FIBER_COND *cond, ACL_FIBER_MUTEX *mutex,
 {
 	// Create one waiting object with the one reference added, which can
 	// be used by multiple threads, and will be released really when its
-	// refernece is zero.
+	// reference is zero.
 	SYNC_OBJ *obj = sync_obj_alloc(1);
 
 	obj->type = SYNC_OBJ_T_THREAD;
@@ -280,10 +280,10 @@ int acl_fiber_cond_signal(ACL_FIBER_COND *cond)
 	// else: obj->type == SYNC_OBJ_T_THREAD
 	else if (var_hook_sys_api) {
 		socket_t out = obj->base->event_out;
-		// The waiter is a thread, the out fd is temporaryly
+		// The waiter is a thread, the out fd is temporarily
 		// created by the thread waiter, so we just use one
 		// temporary FILE_EVENT to bind the out fd, and
-		// release it after notify the waiter thread.
+		// release it after notifying the waiter thread.
 		FILE_EVENT *fe = fiber_file_cache_get(out);
 		fe->mask |= EVENT_SYSIO;
 		ret = fbase_event_wakeup(obj->base);
@@ -293,8 +293,8 @@ int acl_fiber_cond_signal(ACL_FIBER_COND *cond)
 	}
 
 	// Unrefer the waiter object, which will be really freed when its
-	// reference is zero. It's safely that the waiter object is used
-	// by multiple threads with using the reference way.
+	// reference is zero. It's safe for the waiter object to be used
+	// by multiple threads because it is reference counted.
 	sync_obj_unrefer(obj);
 	return ret;
 }
